@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor's Request Form</title>
+    <!-- This link brings in the Bootstrap design system -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light pt-5">
+
+    <div class="container">
+        <div class="card shadow-sm mx-auto" style="max-width: 500px;">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Schedule Medical Test</h4>
+            </div>
+            
+            <div class="card-body">
+                <form id="doctorForm">
+                    
+                    <!-- Patient Health Number (PHN) -->
+                    <div class="mb-3">
+                        <label for="phn" class="form-label fw-bold">Patient Health Number (PHN)</label>
+                        <input type="text" class="form-control" id="phn" placeholder="Enter PHN" required>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="mb-3">
+                        <label for="phone" class="form-label fw-bold">Phone Number (For SMS)</label>
+                        <input type="tel" class="form-control" id="phone" placeholder="07XXXXXXXX" required>
+                    </div>
+
+                    <!-- Test Type -->
+                    <div class="mb-3">
+                        <label for="testType" class="form-label fw-bold">Test Type</label>
+                        <select class="form-select" id="testType" required>
+                            <option value="">Select test...</option>
+                            <option value="Blood">Blood Test</option>
+                            <option value="ECG">ECG</option>
+                            <option value="Echo">Echo</option>
+                        </select>
+                    </div>
+
+                    <!-- Clinical Urgency -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Clinical Urgency</label>
+                        
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="urgency" id="urgent" value="Urgent" required>
+                            <label class="form-check-label text-danger fw-bold" for="urgent">
+                                Urgent (Within 24-48 hours)
+                            </label>
+                        </div>
+                        
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="urgency" id="priority" value="Priority">
+                            <label class="form-check-label text-warning fw-bold" for="priority">
+                                Priority (Within 1-2 weeks)
+                            </label>
+                        </div>
+                        
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="urgency" id="routine" value="Routine">
+                            <label class="form-check-label text-success fw-bold" for="routine">
+                                Routine (Next available slot)
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary w-100 fw-bold">Submit to Scheduling Engine</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -16,47 +16,43 @@
                 <table class="table table-hover">
                     <thead class="table-dark">
                         <tr>
+                            <th>Scheduled Date</th>
                             <th>Time Slot</th>
-                            <th>PHN (Patient ID)</th>
+                            <th>PHN</th>
+                            <th>Contact</th>
                             <th>Test Type</th>
                             <th>Urgency</th>
                             <th>Action</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <!-- This is dummy data to show how it will look -->
-                        <tr>
-                            <td>09:00 AM</td>
-                            <td>PHN-98432</td>
-                            <td>Blood</td>
-                            <td><span class="badge bg-danger">Urgent</span></td>
-                            <td>
-                                <button class="btn btn-sm btn-success">Arrived</button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>09:15 AM</td>
-                            <td>PHN-11205</td>
-                            <td>Echo</td>
-                            <td><span class="badge bg-warning text-dark">Priority</span></td>
-                            <td>
-                                <button class="btn btn-sm btn-success">Arrived</button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>09:30 AM</td>
-                            <td>PHN-44590</td>
-                            <td>ECG</td>
-                            <td><span class="badge bg-success">Routine</span></td>
-                            <td>
-                                <button class="btn btn-sm btn-success">Arrived</button>
-                            </td>
-                        </tr>
+                    <tbody id="rosterBody">
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
 
+    <script>
+        let patients = JSON.parse(localStorage.getItem('hospitalQueue')) || [];
+        let tableBody = document.getElementById('rosterBody');
+
+        patients.forEach(function(patient) {
+            let badgeClass = 'bg-secondary';
+            if (patient.urgency === 'Urgent') badgeClass = 'bg-danger';
+            if (patient.urgency === 'Priority') badgeClass = 'bg-warning text-dark';
+            if (patient.urgency === 'Routine') badgeClass = 'bg-success';
+
+            let row = `<tr>
+                <td class="fw-bold">${patient.date}</td>
+                <td>${patient.time}</td>
+                <td class="fw-bold">${patient.phn}</td>
+                <td>${patient.phone || 'N/A'}</td>
+                <td>${patient.test}</td>
+                <td><span class="badge ${badgeClass}">${patient.urgency}</span></td>
+                <td><button class="btn btn-sm btn-outline-success">Mark Arrived</button></td>
+            </tr>`;
+            tableBody.innerHTML += row;
+        });
+    </script>
 </body>
 </html>

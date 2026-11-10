@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light pt-5">
+
+    <div class="container">
+        <h2 class="mb-4 text-primary">Lab & Echo Room - Daily Roster</h2>
+        
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Time Slot</th>
+                            <th>PHN (Patient ID)</th>
+                            <th>Test Type</th>
+                            <th>Urgency</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- This is dummy data to show how it will look -->
+                        <tr>
+                            <td>09:00 AM</td>
+                            <td>PHN-98432</td>
+                            <td>Blood</td>
+                            <td><span class="badge bg-danger">Urgent</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-success">Arrived</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>09:15 AM</td>
+                            <td>PHN-11205</td>
+                            <td>Echo</td>
+                            <td><span class="badge bg-warning text-dark">Priority</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-success">Arrived</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>09:30 AM</td>
+                            <td>PHN-44590</td>
+                            <td>ECG</td>
+                            <td><span class="badge bg-success">Routine</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-success">Arrived</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
